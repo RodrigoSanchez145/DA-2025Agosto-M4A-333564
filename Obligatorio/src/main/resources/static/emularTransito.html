@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emular Tránsito</title>
+    <link rel="stylesheet" href="obligatorio.css">
+    <script src="vistaWeb.js"></script>
+    <script src="utilesVista.js"></script>
+</head>
+
+<body>
+<div class="container">
+    <h2>Emular Tránsito</h2>
+    <div class="card">
+        <h3>Seleccionar Puesto</h3>
+
+        <select id="selectPuesto" onchange="cargarTarifas()">
+            <option value="">Seleccione un puesto...</option>
+        </select>
+    </div>
+    <div class="card">
+        <h3>Tarifas del Puesto</h3>
+        <table id="tablaTarifas">
+            <thead>
+                <tr>
+                    <th>Categoria</th>
+                    <th>Monto</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    </div>
+    <div class="card">
+        <h3>Datos del Tránsito</h3>
+
+        <form id="formTransito" onsubmit="emular(event)">
+            <label>Matrícula:</label>
+            <input type="text" id="matricula" name="matricula" required>
+
+            <label>Fecha y hora:</label>
+            <input type="datetime-local" id="fechaHora" name="fechaHora" required>
+
+            <button type="submit" class="btn">Emular Tránsito</button>
+        </form>
+    </div>
+    <div id="resultado" class="card oculto">
+        <h3>Resultado</h3>
+        <p id="resultadoTexto"></p>
+    </div>
+
+</div>
+
+<script>
+function cargarPuestos() {
+    submit("/puestos/listar", { }, function(res){
+        const lista = res.listaPuestos;
+        const select = document.getElementById("selectPuesto");
+
+        lista.forEach(p => {
+            const option = document.createElement("option");
+            option.value = p.id;
+            option.textContent = p.nombre;
+            select.appendChild(option);
+        });
+    });
+}
+
+window.onload = cargarPuestos;
+
+function cargarTarifas() {
+    const idPuesto = document.getElementById("selectPuesto").value;
+    if (!idPuesto) return;
+
+    submit("/puestos/tarifas", { idPuesto: idPuesto }, function(res) {
+        const tbody = document.querySelector("#tablaTarifas tbody");
+        tbody.innerHTML = "";
+
+        res.tarifas.forEach(t => {
+            const fila = document.createElement("tr");
+
+            fila.innerHTML =
+                `<td>${t.tipoNombre}</td>
+                 <td>$ ${t.monto}</td>`;
+
+            tbody.appendChild(fila);
+        });
+    });
+}
+
+function emular(event){
+    event.preventDefault();
+
+    const idPuesto = document.getElementById("selectPuesto").value;
+
+    if(!idPuesto){
+        mostrar_error("Debe seleccionar un puesto");
+        return;
+    }
+
+    submit("/transitos/emular", serializarFormulario("formTransito") + "&idPuesto=" + idPuesto );
+}
+
+function mostrar_error(mensaje){
+    mostrarMensaje(mensaje);
+}
+
+function mostrar_transitoRegistrado(datos){
+    const div = document.getElementById("resultado");
+    div.classList.remove("oculto");
+
+    document.getElementById("resultadoTexto").innerHTML =
+        `<strong>Propietario:</strong> ${datos.propietario}<br>
+         <strong>Estado:</strong> ${datos.estado}<br>
+         <strong>Vehículo:</strong> ${datos.matricula} (${datos.categoria})<br>
+         <strong>Bonificación:</strong> ${datos.bonificacion}<br>
+         <strong>Monto pagado:</strong> $${datos.montoPagado}<br>
+         <strong>Saldo restante:</strong> $${datos.saldo}`;
+
+    mostrarMensaje("Tránsito registrado correctamente");
+}
+
+</script>
+
+</body>
+</html>

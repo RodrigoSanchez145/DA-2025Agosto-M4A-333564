@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Vehículo</title>
+    <link rel="stylesheet" href="obligatorio.css">
+    <script src="vistaWeb.js"></script>
+    <script src="utilesVista.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Registrar Vehículo</h2>
+
+    <div class="card">
+        <form id="formVehiculo" onsubmit="registrar(event);">
+
+            <label>Matrícula:</label>
+            <input type="text" id="matricula" name="matricula" required>
+
+            <label>Modelo:</label>
+            <input type="text" id="modelo" name="modelo" required>
+
+            <label>Color:</label>
+            <input type="text" id="color" name="color" required>
+
+            <label>Tipo de Vehículo:</label>
+            <select id="tipoVehiculo" name="idTipoVehiculo" required></select>
+
+            <button type="submit" class="btn">Registrar Vehículo</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+
+
+window.onload = function(){
+    submit("/vehiculos/listarTipos", {}, function(res){
+        const sel = document.getElementById("tipoVehiculo");
+        sel.innerHTML = "";
+
+        res.listaTipos.forEach(t => {
+            let op = document.createElement("option");
+            op.value = t.id;
+            op.textContent = t.nombre;
+            sel.appendChild(op);
+        });
+    });
+};
+
+
+function registrar(event){
+    event.preventDefault();
+    submit("/vehiculos/registrar", serializarFormulario("formVehiculo"));
+}
+
+
+
+async function mostrar_registroExitoso(msg){
+    await mostrarMensaje(msg);
+    window.location.href = "menuPropietario.html";
+}
+
+async function mostrar_error(msg){
+    await mostrarMensaje(msg);
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Propietarios - Sistema de Peajes</title>
+    <link rel="stylesheet" href="obligatorio.css">
+    <script src="vistaWeb.js"></script>
+</head>
+<body>
+<script src="utilesVista.js"></script>
+
+<div class="login-container">
+    <h2>Acceso de Propietarios</h2>
+
+    <form id="formLoginProp" action="/acceso/loginProp" method="post" onsubmit="loginProp(event)">
+        <div class="form-group">
+            <label for="ci">Cédula:</label>
+            <input type="text" id="ci" name="ci" required />
+        </div>
+
+        <div class="form-group">
+            <label for="contrasenia">Contraseña:</label>
+            <input type="password" id="contrasenia" name="contrasenia" required />
+        </div>
+
+        <button class="btn-login" type="submit">Ingresar</button>
+    </form>
+</div>
+
+<script>
+    function loginProp(event) {
+        event.preventDefault();
+        submitPost("/acceso/loginPropietario", serializarFormulario("formLoginProp"));
+    }
+
+    async function mostrar_error(mensaje) {
+        await mostrarMensaje(mensaje);
+    }
+
+    function mostrar_loginExitoso(urlDestino) {
+        window.location.href = urlDestino;
+    }
+
+    async function excepcionDeAplicacion(text) {
+        await mostrarMensaje(text);
+    }
+</script>
+
+</body>
+</html>

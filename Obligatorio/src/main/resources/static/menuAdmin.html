@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Administrador</title>
+    <link rel="stylesheet" href="obligatorio.css">
+    <script src="vistaWeb.js"></script>
+    <script src="utilesVista.js"></script>
+</head>
+
+<body>
+<div class="container">
+
+    <h2>Panel del Administrador</h2>
+
+    <div class="menu-admin">
+
+        <button class="btn-menu" onclick="irA('emularTransito.html')">
+            🚗 Emular Tránsito
+        </button>
+
+        <button class="btn-menu" onclick="irA('asignarBonificaciones.html')">
+            🎁 Asignar Bonificaciones
+        </button>
+
+        <button class="btn-menu" onclick="irA('cambiarEstado.html')">
+            🔄 Cambiar Estado de Propietario
+        </button>
+
+        <button class="btn-menu btn-salir" onclick="logoutAdmin()">
+            🚪 Salir
+        </button>
+
+    </div>
+</div>
+
+<script>
+
+function irA(pagina) {
+    window.location.href = pagina;
+}
+
+function logoutAdmin() {
+    submit("/acceso/logoutAdmin", {}, function () {
+        window.location.href = "loginAdmin.html";
+    });
+}
+
+</script>
+
+</body>
+</html>

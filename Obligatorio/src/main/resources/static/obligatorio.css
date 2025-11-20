@@ -1,0 +1,259 @@
+/* ======== RESET ======== */
+body, h1, h2, h3, p, table {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f6f7fb;
+    padding: 20px;
+}
+
+/* ======== CONTENEDORES ======== */
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px #00000022;
+}
+
+/* ======== GRID ======== */
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* ======== TABLAS ======== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+table thead {
+    background: #353f5b;
+    color: white;
+}
+
+table th, table td {
+    padding: 8px;
+    border: 1px solid #ddd;
+}
+
+table tbody tr:nth-child(even) {
+    background: #f2f2f2;
+}
+
+/* ======== BOTONES ======== */
+
+button {
+    padding: 10px 16px;
+    background: #3b5bdb;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3049b8;
+}
+
+.btn-warning {
+    background: #ff9f1c;
+}
+
+.btn-warning:hover {
+    background: #e48b14;
+}
+
+.btn-logout {
+    margin-top: 25px;
+    background: #d90429;
+}
+
+.btn-logout:hover {
+    background: #a90320;
+}
+
+/* ======== LOGIN ======== */
+
+.login-container {
+    width: 360px;
+    margin: auto;
+    margin-top: 120px;
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #00000033;
+}
+
+.login-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input[type=text], input[type=password] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #bbb;
+}
+
+.btn-acceder {
+    width: 100%;
+    margin-top: 15px;
+}
+
+
+.contenedor-admin {
+    width: 700px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 20px;
+    box-shadow: 0 0 6px rgba(0,0,0,0.2);
+}
+
+.btn {
+    background: #1b82d1;
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn:hover {
+    background: #0a5c99;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 6px;
+    margin-top: 5px;
+}
+
+.oculto {
+    display: none;
+}
+
+/* CONTENEDOR GENERAL */
+.container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 25px;
+    background: #ffffffaa;
+    backdrop-filter: blur(6px);
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* BOTONES DE MENÚ */
+.menu-admin {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.btn-menu {
+    padding: 15px;
+    font-size: 1.1em;
+    border-radius: 10px;
+    border: none;
+    background: #4b82f7;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-menu:hover {
+    background: #3666d6;
+}
+
+/* BOTÓN DE SALIDA */
+.btn-salir {
+    background: #e74c3c;
+}
+
+.btn-salir:hover {
+    background: #c0392b;
+}
+
+
+.inicio-container {
+    max-width: 700px;
+    margin: auto;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.titulo-principal {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.subtitulo {
+    font-size: 18px;
+    margin-bottom: 30px;
+    color: #555;
+}
+
+.opciones-login {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card-opcion {
+    display: block;
+    padding: 20px;
+    border-radius: 10px;
+    background: #f3f3f3;
+    text-decoration: none;
+    color: #333;
+    transition: 0.2s;
+    border: 1px solid #dcdcdc;
+}
+
+.card-opcion:hover {
+    background: #e8e8e8;
+    transform: scale(1.02);
+}
+
+.card-opcion h2 {
+    margin-bottom: 10px;
+    color: #222;
+}

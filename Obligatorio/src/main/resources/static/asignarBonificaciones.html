@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asignar Bonificaciones</title>
+    <link rel="stylesheet" href="obligatorio.css">
+    <script src="vistaWeb.js"></script>
+</head>
+
+<body>
+<script src="utilesVista.js"></script>
+
+<div class="contenedor-admin">
+
+    <h2>Asignación de Bonificaciones</h2>
+
+    
+    <div class="card">
+        <h3>Buscar Propietario</h3>
+
+        <form id="formBuscarProp" onsubmit="buscarPropietario(event);">
+            <label for="ciProp">Cédula:</label>
+            <input type="text" id="ciProp" name="ciPropietario" required>
+
+            <button type="submit" class="btn">Buscar</button>
+        </form>
+
+        <div id="datosProp" class="oculto">
+            <p><strong>Nombre:</strong> <span id="nombreProp"></span></p>
+            <p><strong>Estado:</strong> <span id="estadoProp"></span></p>
+
+            <h4>Bonificaciones asignadas</h4>
+            <ul id="listaBon"></ul>
+        </div>
+    </div>
+
+    
+    <div class="card oculto" id="asignarCard">
+        <h3>Asignar Bonificación</h3>
+
+        <form id="formAsignar" onsubmit="asignar(event);">
+            <label>Bonificación:</label>
+            <select id="bonificaciones" name="idBonificacion"></select>
+
+            <label>Puesto:</label>
+            <select id="puestos" name="idPuesto"></select>
+
+            <button type="submit" class="btn">Asignar</button>
+        </form>
+    </div>
+
+</div>
+
+
+<script>
+
+    let propietarioActual = null;
+
+    
+    function buscarPropietario(event) {
+        event.preventDefault();
+        submitPost("/bonificaciones/buscarPropietario", serializarFormulario("formBuscarProp"));
+    }
+
+    function mostrar_propietarioEncontrado(nombre) {
+        propietarioActual = document.getElementById("ciProp").value;
+        document.getElementById("nombreProp").innerText = nombre;
+    }
+
+    function mostrar_estadoPropietario(estado) {
+        document.getElementById("estadoProp").innerText = estado;
+    }
+
+    function mostrar_bonificacionesAsignadas(lista) {
+        let ul = document.getElementById("listaBon");
+        ul.innerHTML = "";
+
+        lista.forEach(b => {
+            let li = document.createElement("li");
+            li.textContent = b.nombre + " → Puesto " + b.puesto;
+            ul.appendChild(li);
+        });
+
+        document.getElementById("datosProp").classList.remove("oculto");
+        cargarListas();
+    }
+
+    
+    function cargarListas() {
+        submit("/bonificaciones/lista", {});
+        submit("/puestos/listar", {});
+        document.getElementById("asignarCard").classList.remove("oculto");
+    }
+
+    function mostrar_listarBonificaciones(bonif) {
+        let select = document.getElementById("bonificaciones");
+        select.innerHTML = "";
+
+        bonif.forEach(b => {
+            let op = document.createElement("option");
+            op.value = b.id;
+            op.textContent = b.nombre;
+            select.appendChild(op);
+        });
+    }
+
+    function mostrar_listar(puestos) {
+        let select = document.getElementById("puestos");
+        select.innerHTML = "";
+
+        puestos.forEach(p => {
+            let op = document.createElement("option");
+            op.value = p.id;
+            op.textContent = p.nombre;
+            select.appendChild(op);
+        });
+    }
+
+
+    function asignar(event) {
+        event.preventDefault();
+
+        let datos = serializarFormulario("formAsignar");
+        datos["ciPropietario"] = propietarioActual;
+
+        submitPost("/bonificaciones/asignar", datos);
+    }
+
+    async function mostrar_asignacionExitosa(msg) {
+        await mostrarMensaje(msg);
+    }
+
+    async function mostrar_error(msg) {
+        await mostrarMensaje(msg);
+    }
+
+</script>
+
+</body>
+</html>

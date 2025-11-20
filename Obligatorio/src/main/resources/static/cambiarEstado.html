@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambiar Estado de Propietario</title>
+    <link rel="stylesheet" href="obligatorio.css">
+    <script src="vistaWeb.js"></script>
+</head>
+
+<body>
+<script src="utilesVista.js"></script>
+
+<div class="contenedor-admin">
+    <h2>Cambiar Estado de Propietario</h2>
+
+    
+    <div class="card">
+        <h3>Buscar Propietario</h3>
+
+        <form id="formBuscar" onsubmit="buscarProp(event);">
+            <label for="ciBuscar">Cédula:</label>
+            <input type="text" id="ciBuscar" name="ciPropietario" required>
+
+            <button type="submit" class="btn">Buscar</button>
+        </form>
+
+        <div id="infoPropietario" class="resultado oculto">
+            <p><strong>Propietario:</strong> <span id="nombreProp"></span></p>
+            <p><strong>Estado actual:</strong> <span id="estadoActual"></span></p>
+        </div>
+    </div>
+
+    
+    <div class="card oculto" id="cambioEstadoCard">
+        <h3>Seleccionar nuevo estado</h3>
+
+        <form id="formCambiar" onsubmit="cambiarEstado(event);">
+            <label for="nuevoEstado">Nuevo Estado:</label>
+            <select id="nuevoEstado" name="nuevoEstado"></select>
+
+            <button type="submit" class="btn">Cambiar estado</button>
+        </form>
+    </div>
+
+</div>
+
+<script>
+
+    let propietarioActual = null;
+
+    function buscarProp(event) {
+        event.preventDefault();
+
+        submit("/estados/buscarPropietario", serializarFormulario("formBuscar"));
+    }
+
+    function mostrar_propietarioEncontrado(nombre) {
+        propietarioActual = document.getElementById("ciBuscar").value;
+
+        document.getElementById("nombreProp").innerText = nombre;
+        document.getElementById("infoPropietario").classList.remove("oculto");
+    }
+
+    function mostrar_estadoActual(estado) {
+        document.getElementById("estadoActual").innerText = estado;
+        cargarEstados();
+    }
+
+    function cargarEstados() {
+        submit("/estados/listaEstados", {});
+    }
+
+    function mostrar_listaEstados(estados) {
+        let select = document.getElementById("nuevoEstado");
+        select.innerHTML = "";
+
+        estados.forEach(e => {
+            let option = document.createElement("option");
+            option.value = e.nombre;
+            option.textContent = e.nombre;
+            select.appendChild(option);
+        });
+
+        document.getElementById("cambioEstadoCard").classList.remove("oculto");
+    }
+
+    function cambiarEstado(event) {
+        event.preventDefault();
+
+        let datos = serializarFormulario("formCambiar");
+        datos["ciPropietario"] = propietarioActual;
+
+        submit("/estados/cambiarEstado", datos);
+    }
+
+    async function mostrar_cambioExitoso(msg) {
+        await mostrarMensaje(msg);
+    }
+
+    async function mostrar_error(msg) {
+        await mostrarMensaje(msg);
+    }
+
+</script>
+
+</body>
+</html>
